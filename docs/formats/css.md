@@ -30,6 +30,10 @@ body { --lift: 24px; --light-angle: 90deg; }
 
 `postcards.css` animates flipping with `transition: --flip 1s ease-in-out`. If you give `.postcard` a `transition` of your own, include `--flip` in it, or the cards will snap over instead of turning.
 
+## Keyboard focus
+
+`postcards.css` outlines a postcard while its checkbox has keyboard focus. To restyle that outline, target `input[id^=postcard-]:focus-visible + .postcard`.
+
 ## Example
 
 The following three output formats will create an HTML file that uses the CSS file to show the postcard in a visually appealing way.
