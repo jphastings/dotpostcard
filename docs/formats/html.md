@@ -12,7 +12,7 @@ Used in conjunction with the [css](css.md) and [web](web.md) formats, this outpu
 
 A postcard that turns over has a checkbox, labelled "Turn the postcard over". Keyboard users reach it with <kbd>Tab</kbd> and turn the card with <kbd>Space</kbd>, and the [css](css.md) outlines the card while it has focus.
 
-Each side's description and transcription are its image's alt text. Screen readers only get the side that's showing, so turning the card over changes what they read. A one-sided postcard is a plain `<div>`, with no checkbox.
+Each side's description and transcription are read out as that side's image: the front's are the `<img>`'s alt text, and the back's label a `role="img"` element. Screen readers only get the side that's showing, so turning the card over changes what they read. A one-sided postcard is a plain `<div>`, with no checkbox.
 
 ## Upgrading older HTML
 
@@ -24,7 +24,7 @@ To upgrade, make the postcard's HTML again, or edit it by hand. A postcard that 
 <input type="checkbox" id="postcard-pyramids" aria-label="Turn the postcard over" aria-describedby="postcard-pyramids-card">
 <label for="postcard-pyramids" id="postcard-pyramids-card" class="postcard flip-book landscape" style="…">
 	<img class="front" src="pyramids.postcard.webp" loading="lazy" alt="…">
-	<img class="back" src="pyramids.postcard.webp" loading="lazy" alt="…">
+	<span class="back" role="img" aria-label="…"></span>
 	<div class="shadow"></div>
 </label>
 ```
@@ -33,7 +33,7 @@ The changes are:
 
 - Remove `style="display:none"` from the `<input>`, and add its two `aria-` attributes.
 - Add the `id` to the `<label>`.
-- Add `class="front"` to the `<img>`, and add a second `<img class="back">` with the back's alt text.
+- Add `class="front"` to the `<img>`, and add a `<span class="back" role="img">` after it, with the back's description as its `aria-label`.
 
 HTML from this version needs the `postcards.css` from this version or later. With an older stylesheet the checkbox would be visible.
 

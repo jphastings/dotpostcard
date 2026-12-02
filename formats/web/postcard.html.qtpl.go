@@ -129,19 +129,11 @@ func StreamHTML(qw422016 *qt422016.Writer, v htmlVars) {
 		qw422016.E().S(sideAlt(v.Front, "The front of a postcard"))
 //line postcard.html.qtpl:16
 		qw422016.N().S(`">
-	<img class="back" src="`)
-//line postcard.html.qtpl:17
-		qw422016.E().S(v.Name)
-//line postcard.html.qtpl:17
-		qw422016.N().S(`.postcard`)
-//line postcard.html.qtpl:17
-		qw422016.E().S(v.ImageExt)
-//line postcard.html.qtpl:17
-		qw422016.N().S(`" loading="lazy" alt="`)
+	<span class="back" role="img" aria-label="`)
 //line postcard.html.qtpl:17
 		qw422016.E().S(sideAlt(v.Back, "The back of a postcard"))
 //line postcard.html.qtpl:17
-		qw422016.N().S(`">
+		qw422016.N().S(`"></span>
 	<div class="shadow"></div>
 </label>
 `)

@@ -13,7 +13,7 @@ Found by the web tile spike, which embeds this markup and CSS in a sandboxed, sc
 
 ## Todo
 - [x] The checkbox is hidden from sight but focusable, labelled "Turn the postcard over", with a focus ring on the card
-- [x] Each side's description and transcription are its image's alt text; only the side that's showing is exposed
+- [x] Each side's description and transcription are read out as that side's image (the front's `<img>` alt, and a `role="img"` span for the back); only the side that's showing is exposed
 - [x] One-sided cards are a plain `<div>` with no checkbox
 - [x] Cards without descriptions get fallback alt text
 - [x] Pages with the old markup look and flip as before; the docs say how to upgrade them

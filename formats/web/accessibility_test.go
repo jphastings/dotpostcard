@@ -21,6 +21,10 @@ func altAttr(text string) string {
 	return `alt="` + html.EscapeString(text) + `"`
 }
 
+func labelAttr(text string) string {
+	return `aria-label="` + html.EscapeString(text) + `"`
+}
+
 func tagStartingWith(t *testing.T, markup, prefix string) string {
 	start := strings.Index(markup, prefix)
 	if !assert.GreaterOrEqual(t, start, 0, "no %s in the HTML", prefix) {
@@ -47,7 +51,10 @@ func TestFlippingPostcardsAreKeyboardAndScreenReaderAccessible(t *testing.T) {
 			assert.NotContains(t, checkbox, "hidden")
 
 			assert.Contains(t, tagStartingWith(t, markup, `<img class="front"`), altAttr("The word 'Front' in large blue letters. Front"))
-			assert.Contains(t, tagStartingWith(t, markup, `<img class="back"`), altAttr("The word 'Back' in large red letters. Back"))
+			back := tagStartingWith(t, markup, `<span class="back"`)
+			assert.Contains(t, back, `role="img"`)
+			assert.Contains(t, back, labelAttr("The word 'Back' in large red letters. Back"))
+			assert.Equal(t, 1, strings.Count(markup, "<img"))
 		})
 	}
 }
@@ -75,7 +82,7 @@ func TestUndescribedPostcardsHaveFallbackAlts(t *testing.T) {
 
 	markup := htmlFor(t, pc)
 	assert.Contains(t, markup, altAttr("The front of a postcard"))
-	assert.Contains(t, markup, altAttr("The back of a postcard"))
+	assert.Contains(t, markup, labelAttr("The back of a postcard"))
 
 	pc.Meta.Flip = types.FlipNone
 	assert.Contains(t, htmlFor(t, pc), altAttr("A postcard"))

@@ -24,7 +24,7 @@ input[id^=postcard-]:focus-visible + label.postcard {
 }
 
 input[id^=postcard-]:checked + label.postcard img.front,
-input[id^=postcard-]:not(:checked) + label.postcard img.back {
+input[id^=postcard-]:not(:checked) + label.postcard .back {
   display: none;
 }
 
@@ -103,6 +103,11 @@ label:has(.postcard) {
     height: 100%;
     z-index: 1;
     transform: var(--p) translateZ(var(--lift));
+  }
+
+  .back {
+    position: absolute;
+    inset: 0;
   }
 
   /* A card that never turns doesn't need the masked .shadow, which Chrome won't draw when

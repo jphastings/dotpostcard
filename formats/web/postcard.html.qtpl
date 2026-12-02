@@ -14,7 +14,7 @@ Generates the HTML needed to display a web postcard.
 <input type="checkbox" id="postcard-{%s v.Name %}" aria-label="Turn the postcard over" aria-describedby="postcard-{%s v.Name %}-card">
 <label for="postcard-{%s v.Name %}" id="postcard-{%s v.Name %}-card" class="postcard flip-{%s string(v.Flip) %} {%s string(v.Physical.FrontDimensions.Orientation()) %}" style="--postcard: url('{%s v.Name %}.postcard{%s v.ImageExt %}'); --aspect-ratio: {%d v.Physical.FrontDimensions.PxWidth %} / {%d v.Physical.FrontDimensions.PxHeight %}">
 	<img class="front" src="{%s v.Name %}.postcard{%s v.ImageExt %}" loading="lazy" alt="{%s sideAlt(v.Front, "The front of a postcard") %}">
-	<img class="back" src="{%s v.Name %}.postcard{%s v.ImageExt %}" loading="lazy" alt="{%s sideAlt(v.Back, "The back of a postcard") %}">
+	<span class="back" role="img" aria-label="{%s sideAlt(v.Back, "The back of a postcard") %}"></span>
 	<div class="shadow"></div>
 </label>
 {%- endif %}{% endfunc %}
