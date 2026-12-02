@@ -1,12 +1,20 @@
 Generates the HTML needed to display a web postcard.
+{% import "github.com/jphastings/dotpostcard/types" %}
 {% func HTML(v htmlVars) %}<!-- Make sure you reference postcards.css in your <head> -->
 <link rel="stylesheet" type="text/css" href="postcards.css">
 <!-- You can set the width of .postcard in CSS to limit the size of all postcards on your page -->
 <style>.postcard { max-width: 50vw; margin: auto; } body { margin: 1em; }</style>
 <!-- Put the lines following this wherever you want your postcard -->
 
-<input type="checkbox" id="postcard-{%s v.Name %}" style="display:none">
-<label for="postcard-{%s v.Name %}" class="postcard flip-{%s string(v.Flip) %} {%s string(v.Physical.FrontDimensions.Orientation()) %}" style="--postcard: url('{%s v.Name %}.postcard{%s v.ImageExt %}'); --aspect-ratio: {%d v.Physical.FrontDimensions.PxWidth %} / {%d v.Physical.FrontDimensions.PxHeight %}">
-	<img src="{%s v.Name %}.postcard{%s v.ImageExt %}" loading="lazy" alt="{%s v.Front.Description %}">
+{% if v.Flip == types.FlipNone -%}
+<div class="postcard flip-none {%s string(v.Physical.FrontDimensions.Orientation()) %}" style="--postcard: url('{%s v.Name %}.postcard{%s v.ImageExt %}'); --aspect-ratio: {%d v.Physical.FrontDimensions.PxWidth %} / {%d v.Physical.FrontDimensions.PxHeight %}">
+	<img src="{%s v.Name %}.postcard{%s v.ImageExt %}" loading="lazy" alt="{%s sideAlt(v.Front, "A postcard") %}">
+</div>
+{%- else -%}
+<input type="checkbox" id="postcard-{%s v.Name %}" aria-label="Turn the postcard over" aria-describedby="postcard-{%s v.Name %}-card">
+<label for="postcard-{%s v.Name %}" id="postcard-{%s v.Name %}-card" class="postcard flip-{%s string(v.Flip) %} {%s string(v.Physical.FrontDimensions.Orientation()) %}" style="--postcard: url('{%s v.Name %}.postcard{%s v.ImageExt %}'); --aspect-ratio: {%d v.Physical.FrontDimensions.PxWidth %} / {%d v.Physical.FrontDimensions.PxHeight %}">
+	<img class="front" src="{%s v.Name %}.postcard{%s v.ImageExt %}" loading="lazy" alt="{%s sideAlt(v.Front, "The front of a postcard") %}">
+	<span class="back" role="img" aria-label="{%s sideAlt(v.Back, "The back of a postcard") %}"></span>
 	<div class="shadow"></div>
-</label>{% endfunc %}
+</label>
+{%- endif %}{% endfunc %}
