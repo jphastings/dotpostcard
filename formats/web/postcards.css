@@ -8,8 +8,24 @@
 @property --shadow-color { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 0.35); }
 @property --square-hand-flips { syntax: '<number>'; inherits: true; initial-value: 1; }
 
-input[id^=postcard-]:checked ~ label.postcard  {
+input[id^=postcard-]:checked + label.postcard {
   --flip: 180deg;
+}
+
+input[id^=postcard-] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+input[id^=postcard-]:focus-visible + label.postcard {
+  outline: auto;
+  outline-offset: 4px;
+}
+
+input[id^=postcard-]:checked + label.postcard img.front,
+input[id^=postcard-]:not(:checked) + label.postcard img.back {
+  display: none;
 }
 
 label:has(.postcard) {
@@ -155,8 +171,10 @@ label:has(.postcard) {
     }
 
     img {
-      /* TODO: Does hiding the img break the readability of the image's alt text for accessibility? */
-      display: none;
+      /* The sides are drawn by ::before and ::after; the transparent img stays so its alt text reaches screen readers,
+         and ignores the pointer so it can't be dragged or long-pressed */
+      opacity: 0;
+      pointer-events: none;
     }
   }
 
