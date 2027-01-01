@@ -383,6 +383,13 @@
 
 ## 0.2.0 (2024-12-10)
 
+## v0.54.1 (2027-01-01)
+
+### Fix
+
+- **web**: describe a postcard's back with a span, not a second img
+- **web**: let screen readers and keyboards turn postcards over
+
 ## v0.54.0 (2026-11-23)
 
 ### Feat
